@@ -2,9 +2,7 @@ name: 01-GH200-Workflow-Basics
 
 # when you would like to trigger workflow
 on: 
-  push: 
-    branches: [main]
-  workflow_dispatch: 
+  workflow_dispatch: # Run Workflow Manually
 
 # which jobs to execute
 jobs:
