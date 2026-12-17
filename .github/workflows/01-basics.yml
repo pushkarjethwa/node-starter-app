@@ -1,0 +1,29 @@
+name: 01-GH200-Workflow-Basics
+
+# when you would like to trigger workflow
+on: 
+  push: 
+    branches: [main]
+  workflow_dispatch: 
+
+# which jobs to execute
+jobs:
+  inspect:
+    name: "Understand Workflow Componenets"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: "Run Custom Action"
+        uses: ./action-a
+        with:
+          who-to-greet: "Hello Github Ethusiasts"
+
+      - name: "Show runner and event Info"
+        run: |
+          echo "Triggered by: ${{ github.event_name }}"
+          echo "Commit SHA  : ${{ github.sha }}"
+          echo "Git ref     : $GITHUB_REF"
+          echo "Runner OS   : $RUNNER_OS"
