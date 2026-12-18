@@ -1,0 +1,35 @@
+#octo-client javascript welcome
+name: 04 - Issue welcome (inline GitHub Script)
+
+# Module 4, demo A: the smallest useful GitHub Script workflow.
+# Trigger: a new issue is opened.  Result: a bot comment on that issue.
+on:
+  issues:
+    types: [opened]
+
+# GITHUB_TOKEN is read-only for issues by default in many orgs.
+# Grant only what this job needs (least privilege).
+permissions:
+  issues: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post welcome comment
+        uses: actions/github-script@v9
+        with:
+          script: |
+            // `github`  = pre-authenticated Octokit client (uses GITHUB_TOKEN)
+            // `context` = the event that started this run
+            // `core`    = logging, outputs, failing the step
+            const who = context.payload.issue.user.login;
+            core.info(`New issue #${context.issue.number} from ${who}`);
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `Hi @${who} 👋 thanks for contacting ** Support Portal**.\n\n` +
+                    `A GitHub Actions workflow posted this comment using \`actions/github-script\`.`
+            });
