@@ -93,7 +93,7 @@ jobs:
       - name: Download Deploy Artifact
         uses: actions/download-artifact@v8
         with:
-          name: suport-portal-package
+          name: support-portal-package
           path: app
 
       - name: Deploy to Azure App
