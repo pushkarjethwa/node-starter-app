@@ -1,0 +1,27 @@
+name: 03 - Environment Lifecycle Demo
+
+on:
+  pull_request:
+    types: [labeled]
+
+jobs:
+  set-up-azure-resources:
+    name: Spin up Azure resources
+    if: contains(github.event.pull_request.labels.*.name, 'spin up environment')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain the IaC operation
+        run: |
+          echo "DEMO MODE: this is where Azure authentication would occur."
+          echo "Then use Azure CLI/Bicep/Terraform to create the resource group, plan, and web app."
+          echo "Example: az group create --name <rg> --location <region>"
+
+  destroy-azure-resources:
+    name: Destroy Azure resources
+    if: contains(github.event.pull_request.labels.*.name, 'destroy environment')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain the IaC teardown
+        run: |
+          echo "DEMO MODE: this is where the temporary environment would be removed."
+          echo "Example: az group delete --name <rg> --yes --no-wait"

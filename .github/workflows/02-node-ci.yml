@@ -80,6 +80,33 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+
+
+# smoke-test-app
+  smoke-test:
+    name: Application Smoke Test
+    needs: test-job
+
+    # if: contains(github.event.pull_request.labels.*.name, 'run-smoke-test')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: support-portal-package
+          path: app
+
+      - name: Start application and verify health
+        working-directory: app
+        run: |
+          node server.js &
+          curl --retry 5 --retry-connrefused -fsS http://localhost:3000/api/health
+
+
+
 # call the deployment workflow file : 03-node-cd
   call-production-cd:
     name: Deploy after tests
