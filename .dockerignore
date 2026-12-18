@@ -1,0 +1,7 @@
+# Place at repository root: .dockerignore
+.git
+.github
+node_modules
+dist
+packages
+test
