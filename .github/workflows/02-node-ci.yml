@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://{{ vars.AZURE_WEBAPP_NAME }}.azurewesbites.net
+      url: https://{{ vars.AZURE_WEBAPP_NAME }}.azurewebsites.net
 
     steps:
       - name: Download Deploy Artifact
