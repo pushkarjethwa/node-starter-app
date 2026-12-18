@@ -1,0 +1,31 @@
+name: 03-node-cd
+
+on:
+  workflow_call:
+    secrets:
+      AZURE_WEBAPP_PUBLISH_PROFILE:
+        required: true
+
+jobs:
+  deploy-job:
+    name: Deploy to Azure
+    runs-on: ubuntu-latest
+
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.webapp-url }}
+
+    steps:
+      - name: Download Deploy Artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: support-portal-package
+          path: app
+
+      - name: Deploy to Azure App
+        id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: app
